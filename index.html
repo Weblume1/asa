@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Riley Photography | Fine Art & Action Durban</title>
+    <style>
+        :root {
+            --primary: #2d2d2d;
+            --accent: #b59431; 
+            --bg-creme: #fdfbf7;
+            --white: #ffffff;
+            --font-main: 'Helvetica Neue', Arial, sans-serif;
+            --font-serif: 'Playfair Display', 'Georgia', serif;
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: var(--font-main); color: var(--primary); line-height: 1.8; background: var(--bg-creme); overflow-x: hidden; }
+        a { text-decoration: none; color: inherit; transition: 0.3s; cursor: pointer; }
+
+        /* --- NAVIGATION --- */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px 5%;
+            position: fixed;
+            width: 100%;
+            top: 0;
+            background: rgba(253, 251, 247, 0.98);
+            z-index: 1000;
+            border-bottom: 1px solid rgba(0,0,0,0.03);
+        }
+        .logo-img { height: 70px; width: auto; }
+        .nav-links { display: flex; gap: 40px; align-items: center; text-transform: uppercase; font-size: 0.75rem; letter-spacing: 2px; font-weight: 600; }
+        .nav-links a:hover { color: var(--accent); }
+        .btn-book-nav { border: 1px solid var(--primary); padding: 10px 22px; transition: 0.3s; }
+        .btn-book-nav:hover { background: var(--primary); color: var(--white); }
+
+        /* --- PAGE CONTROL --- */
+        .page { display: none; padding-top: 90px; animation: fadeIn 0.8s ease; }
+        .active-page { display: block; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* --- HERO --- */
+        .hero {
+            height: 85vh;
+            background: linear-gradient(rgba(0,0,0,0.5), rgba(0,0,0,0.5)), url('https://images.unsplash.com/photo-1500643752441-4dc90cdd350a?auto=format&fit=crop&w=1950&q=80');
+            background-size: cover; background-position: center;
+            display: flex; flex-direction: column; justify-content: center; align-items: center;
+            text-align: center; color: var(--white); margin-top: -90px;
+        }
+        .hero h1 { font-family: var(--font-serif); font-size: 4.5rem; font-weight: 300; margin-bottom: 15px; }
+        .hero p { font-size: 0.9rem; letter-spacing: 6px; text-transform: uppercase; }
+
+        /* --- SECTIONS --- */
+        section { padding: 100px 10%; }
+        .section-title { font-family: var(--font-serif); font-size: 3rem; font-weight: 300; text-align: center; margin-bottom: 50px; }
+        
+        /* About & Experience Grid */
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 60px; align-items: center; }
+        .about-img { width: 100%; height: 550px; object-fit: cover; border: 12px solid white; box-shadow: 0 15px 40px rgba(0,0,0,0.05); }
+
+        /* Service Cards */
+        .services-container { display: grid; grid-template-columns: repeat(3, 1fr); gap: 30px; margin-top: 20px; text-align: center; }
+        .service-card { padding: 40px; background: white; border: 1px solid #eee; transition: 0.3s; }
+        .service-card:hover { border-color: var(--accent); transform: translateY(-5px); }
+        .service-card h4 { font-family: var(--font-serif); font-size: 1.5rem; margin-bottom: 15px; font-weight: 400; }
+        .service-card p { font-size: 0.85rem; color: #666; }
+
+        /* Featured Work Grid */
+        .home-preview-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 20px; }
+        .home-preview-grid img { width: 100%; height: 400px; object-fit: cover; border: 8px solid white; transition: 0.5s; cursor: pointer; }
+        .home-preview-grid img:hover { transform: scale(1.02); }
+
+        /* Testimonials */
+        .testimonial-section { background: #f4f1ea; text-align: center; padding: 100px 15%; }
+        .testimonial-text { font-family: var(--font-serif); font-size: 1.8rem; font-style: italic; color: var(--primary); margin-bottom: 20px; }
+        .testimonial-author { font-size: 0.8rem; letter-spacing: 3px; text-transform: uppercase; color: var(--accent); font-weight: bold; }
+
+        /* --- GALLERY STUFF --- */
+        .album-selection-view { display: grid; grid-template-columns: 1fr 1fr; gap: 40px; }
+        .album-card { position: relative; overflow: hidden; cursor: pointer; height: 500px; }
+        .album-card img.cover-photo { width: 100%; height: 100%; object-fit: cover; transition: 0.8s; }
+        .album-card:hover img.cover-photo { transform: scale(1.1); }
+        .album-card-overlay { position: absolute; top:0; left:0; width:100%; height:100%; background:rgba(0,0,0,0.3); display:flex; flex-direction:column; justify-content:center; align-items:center; color:white; }
+
+        /* Lightbox */
+        #lightbox { display: none; position: fixed; z-index: 2000; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.95); justify-content: center; align-items: center; }
+        #lightbox-img { max-width: 90%; max-height: 85vh; border: 4px solid white; }
+        .lb-btn { position: absolute; color: white; font-size: 3rem; cursor: pointer; user-select: none; transition: 0.3s; }
+        .lb-btn:hover { color: var(--accent); }
+        .lb-close { top: 20px; right: 40px; }
+        .lb-prev { left: 30px; top: 50%; transform: translateY(-50%); }
+        .lb-next { right: 30px; top: 50%; transform: translateY(-50%); }
+
+        /* Booking */
+        .booking-container { display: grid; grid-template-columns: 1fr 1.5fr; background: white; border: 1px solid #eee; }
+        .booking-sidebar { padding: 60px; background: #fdfbf7; border-right: 1px solid #eee; }
+        .booking-form { padding: 60px; }
+        input, select, textarea { width: 100%; padding: 15px; margin-bottom: 20px; border: 1px solid #ddd; }
+        .btn-submit { background: var(--primary); color: white; border: none; padding: 18px; width: 100%; cursor: pointer; font-weight: bold; }
+
+        footer { text-align: center; padding: 80px 20px; font-size: 0.7rem; letter-spacing: 2px; color: #999; text-transform: uppercase; border-top: 1px solid #eee; }
+
+        @media (max-width: 900px) {
+            .grid-2, .services-container, .home-preview-grid { grid-template-columns: 1fr; }
+            .hero h1 { font-size: 3rem; }
+        }
+    </style>
+</head>
+<body>
+
+    <nav>
+        <a onclick="showPage('home')"><img src="Logo.jpg" alt="Logo" class="logo-img"></a>
+        <div class="nav-links">
+            <a onclick="showPage('home')">Home</a>
+            <a onclick="showPage('gallery')">Portfolio</a>
+            <a onclick="showPage('booking')" class="btn-book-nav">Inquire</a>
+        </div>
+    </nav>
+
+    <div id="lightbox">
+        <span class="lb-btn lb-close" onclick="closeLightbox()">&times;</span>
+        <span class="lb-btn lb-prev" onclick="changeImage(-1)">&#10094;</span>
+        <span class="lb-btn lb-next" onclick="changeImage(1)">&#10095;</span>
+        <img id="lightbox-img" src="">
+    </div>
+
+    <div id="home" class="page active-page">
+        <header class="hero">
+            <h1>Moments into Art.</h1>
+            <p>Durban • Action • Fine Art Photography</p>
+        </header>
+
+        <section>
+            <div class="grid-2">
+                <div class="about-text">
+                    <h2 class="section-title" style="text-align: left; margin-bottom: 20px;">The Vision.</h2>
+                    <p>Capturing the raw energy of the Durban coastline requires more than a fast shutter—it requires an understanding of the rhythm of the ocean and the focus of the athlete.</p>
+                    <p style="margin-top: 20px;">I specialize in high-speed action and fine-art landscapes, turning fleeting milliseconds into permanent pieces of gallery-quality art.</p>
+                </div>
+                <img src="https://images.unsplash.com/photo-1542038784456-1ea8e935640e?auto=format&fit=crop&w=800&q=80" class="about-img">
+            </div>
+        </section>
+
+        <section style="background: white;">
+            <h2 class="section-title">The Experience</h2>
+            <div class="services-container">
+                <div class="service-card">
+                    <h4>Action Tracking</h4>
+                    <p>Dedicated session for athletes, surfers, and high-energy sports. Captured with professional-grade speed.</p>
+                </div>
+                <div class="service-card">
+                    <h4>Fine Art Prints</h4>
+                    <p>Bring the beauty of KZN into your home. All portfolio pieces are available as large-format archival prints.</p>
+                </div>
+                <div class="service-card">
+                    <h4>Event Strategy</h4>
+                    <p>Beyond just taking photos—I document the atmosphere, the branding, and the soul of your event.</p>
+                </div>
+            </div>
+        </section>
+
+        <section>
+            <h2 class="section-title">Latest Work</h2>
+            <div class="home-preview-grid">
+                <img src="Photo1.jpg" onclick="showPage('gallery'); openCollection('sports')">
+                <img src="Photo5.jpg" onclick="showPage('gallery'); openCollection('sports')">
+                <img src="Photo11.jpg" onclick="showPage('gallery'); openCollection('events')">
+            </div>
+            <div style="text-align: center; margin-top: 50px;">
+                <a onclick="showPage('gallery')" style="border-bottom: 2px solid var(--accent); font-weight: bold; font-size: 0.8rem; letter-spacing: 2px;">VIEW FULL PORTFOLIO</a>
+            </div>
+        </section>
+
+        <div class="testimonial-section">
+            <p class="testimonial-text">"Riley doesn't just take pictures; he captures the absolute peak of the movement. His eye for light is incredible."</p>
+            <p class="testimonial-author">— Local Surf Collective</p>
+        </div>
+    </div>
+
+    <div id="gallery" class="page">
+        <section>
+            <h2 class="section-title">Collections</h2>
+            <div id="album-selection-view" class="album-selection-view">
+                <div class="album-card" onclick="openCollection('sports')">
+                    <img src="Photo1.jpg" class="cover-photo">
+                    <div class="album-card-overlay"><h2>Action & Sports</h2></div>
+                </div>
+                <div class="album-card" onclick="openCollection('events')">
+                    <img src="Photo11.jpg" class="cover-photo">
+                    <div class="album-card-overlay"><h2>Events & Wildlife</h2></div>
+                </div>
+            </div>
+
+            <div id="view-sports" class="page" style="display:none; padding-top:0;">
+                <a class="back-to-albums" onclick="resetGallery()">← Back to Collections</a>
+                <div class="home-preview-grid">
+                    <img src="Photo1.jpg" onclick="openLightbox(this)">
+                    <img src="Photo2.jpg" onclick="openLightbox(this)">
+                    <img src="Photo3.jpg" onclick="openLightbox(this)">
+                    <img src="Photo4.jpg" onclick="openLightbox(this)">
+                    <img src="Photo5.jpg" onclick="openLightbox(this)">
+                    <img src="Photo6.jpg" onclick="openLightbox(this)">
+                    <img src="Photo7.jpg" onclick="openLightbox(this)">
+                    <img src="Photo8.jpg" onclick="openLightbox(this)">
+                    <img src="Photo9.jpg" onclick="openLightbox(this)">
+                    <img src="Photo10.jpg" onclick="openLightbox(this)">
+                </div>
+            </div>
+
+            <div id="view-events" class="page" style="display:none; padding-top:0;">
+                <a class="back-to-albums" onclick="resetGallery()">← Back to Collections</a>
+                <div class="home-preview-grid">
+                    <img src="Photo11.jpg" onclick="openLightbox(this)">
+                    <img src="Photo12.jpg" onclick="openLightbox(this)">
+                    <img src="Photo13.jpg" onclick="openLightbox(this)">
+                    <img src="Photo14.jpg" onclick="openLightbox(this)">
+                    <img src="Photo15.jpg" onclick="openLightbox(this)">
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <div id="booking" class="page">
+        <section>
+            <h2 class="section-title">Inquiry</h2>
+            <div class="booking-container">
+                <div class="booking-sidebar">
+                    <h4 style="letter-spacing:2px; font-weight:bold;">CONTACT</h4>
+                    <p>Durban, South Africa</p>
+                    <p style="margin-top:20px;">Email: hello@rileysmith.co.za</p>
+                </div>
+                <div class="booking-form">
+                    <form onsubmit="event.preventDefault(); alert('Sent!');">
+                        <input type="text" placeholder="Name" required>
+                        <input type="email" placeholder="Email" required>
+                        <textarea rows="5" placeholder="Project details..."></textarea>
+                        <button type="submit" class="btn-submit">SEND</button>
+                    </form>
+                </div>
+            </div>
+        </section>
+    </div>
+
+    <footer>&copy; 2024 Riley Photography • Durban</footer>
+
+    <script>
+        let currentImages = [];
+        let currentIndex = 0;
+
+        function showPage(pageId) {
+            document.querySelectorAll('.page').forEach(p => p.classList.remove('active-page'));
+            document.getElementById(pageId).classList.add('active-page');
+            if(pageId !== 'gallery') resetGallery();
+            window.scrollTo({top: 0, behavior: 'smooth'});
+        }
+
+        function openCollection(id) {
+            document.getElementById('album-selection-view').style.display = 'none';
+            document.getElementById('view-' + id).style.display = 'block';
+        }
+
+        function resetGallery() {
+            document.getElementById('album-selection-view').style.display = 'grid';
+            document.getElementById('view-sports').style.display = 'none';
+            document.getElementById('view-events').style.display = 'none';
+        }
+
+        function openLightbox(img) {
+            const grid = img.parentElement;
+            currentImages = Array.from(grid.querySelectorAll('img')).map(i => i.src);
+            currentIndex = currentImages.indexOf(img.src);
+            updateLightbox();
+            document.getElementById('lightbox').style.display = 'flex';
+        }
+
+        function closeLightbox() { document.getElementById('lightbox').style.display = 'none'; }
+        function changeImage(dir) {
+            currentIndex += dir;
+            if (currentIndex >= currentImages.length) currentIndex = 0;
+            if (currentIndex < 0) currentIndex = currentImages.length - 1;
+            updateLightbox();
+        }
+        function updateLightbox() { document.getElementById('lightbox-img').src = currentImages[currentIndex]; }
+
+        document.addEventListener('keydown', (e) => {
+            if (document.getElementById('lightbox').style.display === 'flex') {
+                if (e.key === "ArrowRight") changeImage(1);
+                if (e.key === "ArrowLeft") changeImage(-1);
+                if (e.key === "Escape") closeLightbox();
+            }
+        });
+    </script>
+</body>
+</html>
